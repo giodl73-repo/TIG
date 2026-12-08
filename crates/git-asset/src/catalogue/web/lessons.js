@@ -7,7 +7,7 @@ function openLessons(){
 }
 function drawLessonsNavigation(){
  lessonView.active=true;
- $('heading').textContent='Learn git-asset';$('subheading').textContent='Follow a recorded fixture from Git changes to verified cache copies.';
+ $('heading').textContent='Learn Tig';$('subheading').textContent='Follow a recorded fixture from Git changes to verified cache copies.';
  $('projects').replaceChildren(navButton('All projects',state.projects.length,false,()=>chooseProject('all'),'◫'));
  state.projects.forEach(p=>$('projects').append(navButton(p.label,p.work_count,false,()=>chooseProject(p.id))));
  $('categories').replaceChildren();$('technical').hidden=true;document.querySelector('.toolbar').hidden=true;

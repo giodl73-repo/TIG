@@ -1,6 +1,6 @@
 # Contributing
 
-git-asset is experimental. Discuss public API/schema changes before relying on them;
+Tig is experimental. Discuss public API/schema changes before relying on them;
 no compatibility or MSRV policy is promised yet. Use a focused branch and PR.
 Read AGENTS.md for repository controls and docs/ARCHITECTURE.md for boundaries.
 

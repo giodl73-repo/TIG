@@ -1,7 +1,8 @@
 # Rename and existing-data compatibility
 
-The current product, repository, commands and Rust workspace are named git-asset.
-The rename preserves existing data readability. It does not rewrite Git history,
+Tig is the current product and repository name. The `tig-asset` entry point
+dispatches to the existing services. The SDK, service binaries and environment
+variables retain their existing names for consumers. The rename preserves existing data readability. It does not rewrite Git history,
 move cache roots, update deployed runtimes or alter stored objects and journals.
 
 ## SDK and command names
@@ -18,7 +19,8 @@ Rust imports use `git_asset_core`, `git_asset_store`, `git_asset_model` and
 Cargo package/path references deliberately; pinned older checkouts remain intact.
 Cargo dependency aliases can stage a consumer's import migration separately.
 
-The front door is `git asset`/`git-asset`, with sibling service executables named
+Tig uses `tig-asset` as its front door, with `git asset`/`git-asset` retained
+for compatibility. Both dispatch to sibling service executables named
 `git-asset-query`, `git-asset-history`, `git-asset-storage` and so on. Build/install
 the workspace binaries together. Development environment variables use the
 `GIT_ASSET_` prefix. Existing installed executables, cache profiles and runtime
@@ -57,7 +59,8 @@ historical; renaming prose does not requalify an old implementation.
 GitHub repository identity, existing issues and pull requests are preserved by
 renaming the existing repository. Source/package moves require other active
 branches to rebase and consumers to update paths before adopting this revision.
-No branch or worktree is reset as part of that coordination.
+The return to Tig uses the current source layout. Existing Cargo and command
+bindings keep working.
 
 Repository-scoped workflow allowlists, OIDC subjects and external consumer pins
 that include the old repository name need an explicit consumer update. GitHub

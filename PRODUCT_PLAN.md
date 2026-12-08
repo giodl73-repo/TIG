@@ -1,9 +1,9 @@
-# git-asset roadmap
+# Tig roadmap
 
-git-asset is the asset relationship and lifecycle extension of git-annex.
+Tig is the asset relationship and lifecycle extension of git-annex.
 Git keeps small authored definitions, references and selected history. git-annex
 owns large immutable file contents, native copies/remotes and transfers.
-git-asset coordinates exact identity, versions, dependencies/usage, candidates,
+Tig coordinates exact identity, versions, dependencies/usage, candidates,
 selection, jobs, placement obligations, retention and observed evidence.
 Generic byte interfaces and optional typed models remain reusable across projects.
 

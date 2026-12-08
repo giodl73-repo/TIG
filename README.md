@@ -1,9 +1,9 @@
-# git-asset
+# Tig
 
 **Track an asset's identity, versions, dependencies and storage policy, with Git
 for decisions and git-annex for file bytes.**
 
-git-asset is a CRM-like layer for assets: a durable record of what an asset is,
+Tig is a CRM-like layer for assets: a durable record of what an asset is,
 which version is selected, what uses it, and where its bytes need to live.
 Projects define their own asset types, categories and workflow rules.
 
@@ -24,7 +24,7 @@ one exact asset version can have copies in several places.
 
 Git records small authored definitions, references and selection history.
 git-annex manages the actual file contents, copies and native transfers.
-git-asset connects identity, dependencies, active jobs and retention obligations
+Tig connects identity, dependencies, active jobs and retention obligations
 to the team's placement policy. The team can explain both **what should be where**
 and **which copies have actually been verified**.
 
@@ -36,7 +36,7 @@ are configurable; observed copy availability and custody are recorded separately
 ```mermaid
 flowchart TB
     G["Git: choices and history"]
-    A["git-asset: assets, versions and policy"]
+    A["Tig: assets, versions and policy"]
     G --> A
     A -->|Episodes| F["F: Episode cache<br/>Image v4 / render v13"]
     A -->|Music videos| E["E: Music-video cache<br/>Clip v9 / mix v6"]
@@ -68,7 +68,7 @@ existing selections.
 ```mermaid
 sequenceDiagram
     participant Artist
-    participant A as git-asset
+    participant A as Tig
     participant W as Build / render workflow
     participant G as Git review
     Artist->>A: Register corrected image v4 as a candidate
@@ -132,33 +132,33 @@ Check coverage. Unknown uses, an unverified archive, and hard links can change
 whether eviction is safe or frees space.
 
 Planning currently requires a known object and enrolled profile. Candidate
-discovery is tracked in [#78](https://github.com/giodl73-repo/git-asset/issues/78).
-Mixed legacy caches need the handoff in [#77](https://github.com/giodl73-repo/git-asset/issues/77).
+discovery is tracked in [#78](https://github.com/giodl73-repo/tig/issues/78).
+Mixed legacy caches need the handoff in [#77](https://github.com/giodl73-repo/tig/issues/77).
 Below are experimental local-provider commands. Use admitted absolute profile,
 request and plan paths outside Git. Native publication has a separate Rust SDK.
 
 ```text
-git asset lifecycle describe
-git asset storage retire describe
+tig-asset lifecycle describe
+tig-asset storage retire describe
 ```
 
 For one exact local copy, prepare a plan and inspect it before execution:
 
 ```text
-git asset storage retire plan PROFILE REQUEST > PLAN
-git asset storage retire status PROFILE PLAN
+tig-asset storage retire plan PROFILE REQUEST > PLAN
+tig-asset storage retire status PROFILE PLAN
 ```
 
 The [retirement profile](specs/RETIREMENT-AGENT-CLI.md) admits the exact source,
 current protection scopes, independently retained survivors, capacity and private
 policy. Eviction defaults disabled. After that policy explicitly enables the
-planned operation, `git asset storage retire apply PROFILE PLAN` executes it;
-`git asset storage retire resume PROFILE PLAN` reconciles the **same plan** after
+planned operation, `tig-asset storage retire apply PROFILE PLAN` executes it;
+`tig-asset storage retire resume PROFILE PLAN` reconciles the **same plan** after
 interruption. Preserve the plan and returned recovery handles. A failed or lost
 response is not permission to delete files or invent a replacement operation.
 
 For an enrolled project's committed selection,
-`git asset lifecycle reconcile PROFILE REQUEST PLACEMENT_PROFILE [CURSOR]`
+`tig-asset lifecycle reconcile PROFILE REQUEST PLACEMENT_PROFILE [CURSOR]`
 composes copy, retained backup, handoff and eligible working-cache eviction.
 This is an **execution** command when private permissions enable those actions.
 Copy, eviction and reacquisition have separate default-false flags. Each call
@@ -220,7 +220,7 @@ cargo run -p git-asset --features schema --bin git-asset-catalogue --locked -- s
 Use the [development setup](docs/DEVELOPMENT.md) for external build/temp roots.
 Replace `NEW_SAMPLE` with a new absolute path outside Git checkouts; its parent
 must exist. With service binaries on PATH, generation is also
-`git asset sample rehearse-review NEW_SAMPLE`.
+`tig-asset sample rehearse-review NEW_SAMPLE`.
 
 Open `http://127.0.0.1:8801`. Compare intro-v2 and recovery-v1 projects, find their
 shared 25-byte asset, and step through eleven recovery lessons. These use tiny
@@ -231,13 +231,14 @@ The [five-minute walkthrough](docs/guides/CATALOGUE-REVIEW.md) explains what to
 inspect, receipts and interrupted retries. The [sample course](examples/catalogue/README.md)
 adds individual scenarios; the complete Git-style course remains in development.
 
-The front door is `git asset` (or `git-asset`), after building the workspace
+Run Tig with `tig-asset`. Existing installations and scripts can continue using
+`git asset` (or `git-asset`). These commands work after building the workspace
 binaries together:
 
 ```text
-git asset describe
-git asset query describe
-git asset sample describe
+tig-asset describe
+tig-asset query describe
+tig-asset sample describe
 ```
 
 See the [team overview](docs/TEAM-OVERVIEW.md),
@@ -323,8 +324,8 @@ qualification toolchain; no minimum supported Rust version is fixed yet.
 Windows and Linux run in CI. Install Git LFS before integration tests.
 No crates.io package or prebuilt installer is published by this repository.
 
-    git clone https://github.com/giodl73-repo/git-asset.git
-    cd git-asset
+    git clone https://github.com/giodl73-repo/tig.git
+    cd tig
     cargo build --workspace --all-features --bins --locked
     cargo test -p git-asset --features schema --test catalogue --locked
 
@@ -417,7 +418,7 @@ for owned branch-end and staged-to-committed handoff, preserving retained histor
 
 - [Architecture](docs/ARCHITECTURE.md): crates, feature gates, data flow and boundaries.
 - [Roadmap](PRODUCT_PLAN.md): implemented slices and remaining milestones.
-- [Git-to-git-asset guide](docs/guides/GIT-TO-GIT-ASSET.md), [theory](docs/THEORY.md) and
+- [Git-to-Tig guide](docs/guides/GIT-TO-GIT-ASSET.md), [theory](docs/THEORY.md) and
   [capacity](docs/guides/STORAGE-AND-CAPACITY.md): ASCII walkthroughs.
 - [Catalogue](specs/CATALOGUE.md), [Git LFS](specs/LFS-CACHE-INTEROP.md) and
   [existing-byte reads](specs/EXISTING-BYTE-READ.md): implemented contracts.
@@ -425,5 +426,5 @@ for owned branch-end and staged-to-committed handoff, preserving retained histor
 - [Public source review](docs/PUBLIC-RELEASE.md): six-role findings and ongoing release checks.
 - [Contributing](CONTRIBUTING.md) and [security](SECURITY.md).
 
-Original git-asset code and ordinary technical documentation are MIT licensed.
+Original Tig code and ordinary technical documentation are MIT licensed.
 See [LICENSE](LICENSE) and [third-party provenance](NOTICE.md).

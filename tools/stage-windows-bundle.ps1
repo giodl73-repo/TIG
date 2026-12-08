@@ -55,7 +55,7 @@ $surface = & $front describe | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0 -or $surface.product -ne 'git-asset') {
     throw 'Front door did not identify a Git-Asset build.'
 }
-$files = @('git-asset.exe')
+$files = @('tig-asset.exe', 'git-asset.exe')
 foreach ($service in $surface.commands) {
     if ($service -cnotmatch '^[a-z]+$') { throw 'Invalid advertised service name.' }
     $files += "git-asset-$service.exe"
@@ -72,7 +72,7 @@ foreach ($name in @('LICENSE','NOTICE.md','Cargo.lock')) {
     Copy-Item -LiteralPath (Join-Path $source $name) -Destination $Stage
     $files += $name
 }
-$stagedFront = Join-Path $Stage 'git-asset.exe'
+$stagedFront = Join-Path $Stage 'tig-asset.exe'
 foreach ($service in @('sample','storage','query')) {
     $report = & $stagedFront $service describe | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or !$report.schema) { throw "Staged $service dispatch failed." }

@@ -1,4 +1,4 @@
-# git-asset engineering baseline
+# Tig engineering baseline
 
 Scope: full local specification/work-package design, producer-reviewed with risk.
 This is an engineering control set, not certification or proof of production

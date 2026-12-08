@@ -17,13 +17,6 @@ IDENTITIES = re.compile(
     r"refs/tig/proposals\b|\btig-(?:delivery-policy|revision-history|delivery-history|selected-revision)\b|"
     r'''(?:(?<=[/"'`\\\s])|^)\.[tT][iI][gG](?![A-Za-z0-9_.-])''', re.M)
 NOT_IDENTITIES = {"tig.git", "tig.yml", "tig.path", "tig.args", "tig.direction", "tig.concurrent", "tig."}
-LEGACY = re.compile(
-    r"urn:tig:[A-Za-z0-9_.:-]+|\btig\.[A-Za-z0-9_.:-]*|TIG\\0|"
-    r"refs/tig/proposals\b|\btig-(?:delivery-policy|revision-history|delivery-history|selected-revision)\b|"
-    r"\.tig-restore-|\.tig\b|TIG_ACTIVATION_(?:CASE|READY|RELEASE)\b", re.I)
-BRAND = re.compile(r"(?<![A-Za-z0-9])tig(?=[^a-z]|$)", re.I)
-CAMEL = re.compile(r"\b[A-Za-z_]*Tig[A-Z][A-Za-z0-9_]*")
-
 
 def renamed(name):
     parts = name.split("/")
@@ -47,34 +40,23 @@ def main():
         names.update(subprocess.check_output(command, cwd=ROOT).decode().split("\0"))
     pins = json.loads((ROOT / "tools/vendor/pins.json").read_text(encoding="utf-8"))
     upstream = {entry["path"] for entry in pins["files"]}
-    allowed = upstream | {"docs/COMPATIBILITY.md", "tools/check_branding.py",
-                          "tools/qualify_activation_legacy.py", "tools/fixtures/activation_legacy_writer.rs"}
     errors, current = [], {}
     for name in sorted(names - {""}):
         path = ROOT / name
         if not path.is_file():
             continue
         try:
-            text = path.read_text(encoding="utf-8")
+            current[name] = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             errors.append(f"non-text artifact in source inventory: {name}")
-            continue
-        current[name] = text
-        if name in allowed:
-            continue
-        if BRAND.search(name) or CAMEL.search(name):
-            errors.append(f"old product in path: {name}")
-        for number, line in enumerate(text.splitlines(), 1):
-            if name == ".github/workflows/validate.yml" and ("$baselineRoot/crates/" in line or '$baselineBuild "debug/' in line):
-                continue  # Historical artifacts must match their pinned commits.
-            cleaned = LEGACY.sub(lambda m: m[0] if m[0].lower() in NOT_IDENTITIES - {"tig."} else "", line)
-            if name.endswith(".md"):
-                # Preserve actual historical development locations and old pinned source URLs.
-                cleaned = re.sub(r"\b[A-Za-z]:[/\\][^\s`\"'<>()[\]]+", "", cleaned)
-                cleaned = re.sub(r"https://github\.com/giodl73-repo/git-asset/blob/[0-9a-f]{7,40}/[^\s)]+", "", cleaned)
-            old_url = re.search(r"github.com/giodl73-repo/tig(?:$|[./\s])", line)
-            if old_url or BRAND.search(cleaned) or CAMEL.search(cleaned):
-                errors.append(f"old branding outside compatibility at {name}:{number}")
+    expected_branding = {
+        "README.md": ("# Tig\n", "https://github.com/giodl73-repo/tig.git", "tig-asset describe"),
+        "Cargo.toml": ('repository = "https://github.com/giodl73-repo/tig"',),
+        "crates/git-asset/src/catalogue/web/index.html": ("<title>Tig · Asset catalog</title>",),
+    }
+    for name, expected in expected_branding.items():
+        if any(marker not in current.get(name, "") for marker in expected):
+            errors.append(f"missing Tig branding in {name}")
     archive = subprocess.check_output(["git", "archive", "--format=tar", args.baseline], cwd=ROOT)
     checked = 0
     with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
@@ -97,7 +79,7 @@ def main():
             print(error)
         print(f"FAIL: {len(errors)} rename/compatibility findings")
         return 1
-    print(f"PASS git-asset branding; {checked} frozen runtime/fixture identifier occurrences preserved")
+    print(f"PASS Tig branding; {checked} frozen runtime/fixture identifier occurrences preserved")
     return 0
 
 

@@ -1,4 +1,4 @@
-# git-asset agent instructions
+# Tig agent instructions
 
 Start in this repository's actual checkout/worktree. Do not inherit another
 project's working directory or rely on prior chat history. Follow
