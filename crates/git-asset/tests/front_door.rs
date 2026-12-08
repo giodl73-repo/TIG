@@ -35,12 +35,17 @@ fn front_door_dispatches_only_its_named_sibling_service() {
         .arg("describe")
         .output()
         .unwrap();
-    let through = Command::new(env!("CARGO_BIN_EXE_git-asset"))
-        .args(["query", "describe"])
-        .output()
-        .unwrap();
     assert!(direct.status.success());
-    assert!(through.status.success());
-    assert_eq!(direct.stdout, through.stdout);
-    assert_eq!(direct.stderr, through.stderr);
+    for executable in [
+        env!("CARGO_BIN_EXE_tig-asset"),
+        env!("CARGO_BIN_EXE_git-asset"),
+    ] {
+        let through = Command::new(executable)
+            .args(["query", "describe"])
+            .output()
+            .unwrap();
+        assert!(through.status.success());
+        assert_eq!(direct.stdout, through.stdout);
+        assert_eq!(direct.stderr, through.stderr);
+    }
 }

@@ -1,6 +1,6 @@
-# Start or resume git-asset development
+# Start or resume Tig development
 
-Open an actual checkout of giodl73-repo/git-asset as the session workspace. The public
+Open an actual checkout of giodl73-repo/tig as the session workspace. The public
 repo assumes no specific drive, consumer repository, cache enrollment or runtime.
 Read AGENTS.md, CONTEXT.md, context/RESUME.md and PRODUCT_PLAN.md, then the active
 wave/pulse and the applicable specs, roles and engineering controls.
@@ -13,7 +13,7 @@ git status --short
 git branch --show-current
 git worktree list
 git log -5 --oneline
-gh pr list --repo giodl73-repo/git-asset --state open
+gh pr list --repo giodl73-repo/tig --state open
 ```
 
 Check the exact source/CI status of relevant PRs. If gh is unavailable, use the

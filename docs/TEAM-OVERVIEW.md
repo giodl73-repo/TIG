@@ -1,6 +1,6 @@
-# git-asset: the team overview
+# Tig: the team overview
 
-git-asset is a CRM-like relationship and lifecycle layer for git-annex. Think of
+Tig is a CRM-like relationship and lifecycle layer for git-annex. Think of
 an asset record the way you would think of a relationship record: it has a stable
 identity, history, links, state, obligations and evidence. The file bytes are
 managed by git-annex. The selected definitions and decisions are reviewed in Git.
@@ -11,9 +11,9 @@ managed by git-annex. The selected definitions and decisions are reviewed in Git
 | --- | --- |
 | Git | Authored definitions, small references, commits, branches, review and selected history |
 | git-annex | Large file contents, content keys, physical copies, remotes and native transfers |
-| git-asset | Asset identity and versions, dependency/usage relationships, candidates, selected state, jobs, placement/retention obligations and observations |
+| Tig | Asset identity and versions, dependency/usage relationships, candidates, selected state, jobs, placement/retention obligations and observations |
 
-Projects can add their own asset types and workflow rules. git-asset does not
+Projects can add their own asset types and workflow rules. Tig does not
 interpret prompts, provider attempts, language timing, creative approval or
 issue closure. Those belong to the consuming workflow. Small authored definitions
 stay in Git; media, prompt packets, raw responses, journals and growing evidence

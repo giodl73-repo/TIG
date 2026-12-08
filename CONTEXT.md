@@ -1,6 +1,6 @@
-# git-asset maintainer context
+# Tig maintainer context
 
-Public product: git-asset, the relationship/lifecycle layer over Git and git-annex.
+Public product: Tig, the relationship/lifecycle layer over Git and git-annex.
 Preserve legacy schemas/hash domains and existing-data readability. Use the
 [roadmap](PRODUCT_PLAN.md), [startup](docs/DEVELOPMENT.md), [resume](context/RESUME.md)
 and [engineering router](docs/vtrace/README.md); derive live branch/PR state.

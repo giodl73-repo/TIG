@@ -1,4 +1,11 @@
-# git-asset resume
+# Tig resume
+
+Public naming lane, input 31659aa1dc6dddaea40bfefb7149015a169b9430.
+Tig is the product and `tig-asset` is its CLI entry point. Keep the existing
+`git asset` dispatcher and service bins available to deployed consumers. SDK
+names, schemas, storage paths and repository identity are compatibility boundaries.
+Check hosted CI and workflow or consumer trust bindings under the new repository
+slug before changing deployed pins.
 
 Issue75 review lane: docs/issue75-tool-preview, input main
 f12a1634a8833f822edf2a78b4df75a2b3851538. TOOL-PREVIEW-HANDOFF-PLAN maps the

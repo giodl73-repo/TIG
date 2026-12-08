@@ -1,6 +1,6 @@
 # Security and private data
 
-git-asset is experimental; no stable supported release or security-support window has
+Tig is experimental; no stable supported release or security-support window has
 been declared. Use exact source pins and review the relevant provider capability
 and protection assumptions before trusting important bytes.
 

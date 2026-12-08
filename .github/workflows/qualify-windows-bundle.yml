@@ -73,7 +73,7 @@ jobs:
           $env:Path = @($bundle, (Split-Path $git), (Join-Path $env:SystemRoot 'System32'), $env:SystemRoot) -join ';'
           if (Get-Command cargo.exe -ErrorAction SilentlyContinue) { throw 'Unexpected build tooling on PATH.' }
           $sample = Join-Path $env:RUNNER_TEMP 'git-asset-synthetic-sample'
-          & $git asset sample rehearse-review $sample
+          & (Join-Path $bundle 'tig-asset.exe') sample rehearse-review $sample
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $check = & $git asset catalogue check (Join-Path $sample 'catalogue.json') | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0 -or $check.projects -ne 2 -or $check.payloads_opened -ne 0 -or !$check.read_only) {
