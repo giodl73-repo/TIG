@@ -610,7 +610,7 @@
     {"path":"docs/vtrace/PROCESS.md","bytes":3305,"sha256":"f05cba2d7f7296cbd44f5d330ef58599cfdd9349bc86e438e1d01a98f5604ad3"},
     {"path":"docs/vtrace/README.md","bytes":2407,"sha256":"763db795676509f8e13a93248a424053e9e4cca81dcddd906fbd22b68c12da71"},
     {"path":"docs/vtrace/REQUIREMENTS.md","bytes":6002,"sha256":"58df8666cc86bd060281e2768045150c863e406592ebd3c36018120912b8143d"},
-    {"path":"docs/vtrace/REVIEW.md","bytes":2962,"sha256":"09d35445b39eeb64392c6acbbbdcabb892e20ea2e47a2fb586e84724c2cf96e7"},
+    {"path":"docs/vtrace/REVIEW.md","bytes":3703,"sha256":"49df796b65bf21dad5ee86b0c3f39f332baa1dd145b1c01a92e013cb17febe17"},
     {"path":"docs/vtrace/REVIEW_CHECKLISTS.md","bytes":10662,"sha256":"a778f03c884602f4f2ffa3b2245353455426c59c8096633b8f4f39027202b3cb"},
     {"path":"docs/vtrace/RISKS.md","bytes":2581,"sha256":"71730f10cffb9ab41f8932d1d2ca55fa3e94eb98378ae3f533fe32e024d5f8d1"},
     {"path":"docs/vtrace/SPECIFICATION_BASELINE.md","bytes":21639,"sha256":"8c55afcf7e145ba6f80303613abb0163cfd66d412c72f18f23ed6961f943312b"},
