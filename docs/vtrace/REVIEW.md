@@ -56,3 +56,15 @@ Initial offering: [six-role plan review](../../PRODUCT_PLAN.md#six-role-review-o
 R1-R6 plan corrections only; runtime/adoption proof remains OPEN.
 
 EVID-145: [copy producer lenses](../../specs/ANNEX-RETAINED-COPY.md#evid-145-producer-checkpoint); P2/production open.
+
+## Recorded producer review lanes
+
+| Lane | Required | Decision | Evidence |
+|---|---|---|---|
+| Naming and compatibility | Yes | Producer checklist recorded for the git-asset rename | [EVID-123 producer review](../reviews/2026-11-20-git-asset-rename.md) |
+| Documentation and CI | Yes | Producer checklist recorded for the README-only CI change | [EVID-124 producer review](../reviews/2026-11-20-readme-ci.md) |
+| Catalogue UX | Yes | Producer checklist and synthetic browser evidence recorded | [EVID-143 producer review](../reviews/2026-11-20-catalogue-review-ux.md) |
+
+These entries index historical producer reviews. Hosted qualification,
+independent review, and human acceptance retain the status recorded in the
+underlying evidence.
