@@ -1,14 +1,28 @@
 # Tig
 
-**Track an asset's identity, versions, dependencies and storage policy, with Git
-for decisions and git-annex for file bytes.**
+An editor replaces one image in an episode. Which render used the old image?
+Which version should the next job use? Where is there a verified copy if the
+working disk fails? Tig keeps those answers together. Git records the selection
+and its history, git-annex manages the file bytes, and Tig records how assets,
+jobs, and storage decisions relate to each other.
 
-Tig is a CRM-like layer for assets: a durable record of what an asset is,
-which version is selected, what uses it, and where its bytes need to live.
-Projects define their own asset types, categories and workflow rules.
+## Start with a shared asset
 
-Experimental: the diagrams describe the lifecycle contract. See
-[what works today](#what-works-today) for the qualified implementation scope.
+The [public sample](#try-the-public-sample) creates a small review workspace
+with two synthetic projects and tiny files. In the catalogue, compare
+**intro-v2** with **recovery-v1** and find the exact 25-byte asset they share.
+Then follow a recovery lesson to see how the catalogue distinguishes an asset
+version, its selected reference, and evidence that a copy is available.
+
+| What you want to find out | Start here |
+| --- | --- |
+| Which projects selected the same bytes? | [Catalogue walkthrough](docs/guides/CATALOGUE-REVIEW.md) |
+| What needs review if an image changes? | [Follow an asset revision](#fix-an-asset-rebuild-the-affected-work) |
+| Which operations are implemented in the experimental build? | [What works today](#what-works-today) |
+
+The sample uses synthetic Git repositories and local fixture providers. Work
+through it before using a real project catalogue. The lifecycle diagrams below
+describe the wider product design.
 
 ## The story in one minute
 
