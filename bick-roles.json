@@ -1,0 +1,9 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "git-asset": "implementation",
+    "git-asset-core": "kit",
+    "git-asset-model": "implementation",
+    "git-asset-store": "implementation"
+  }
+}
