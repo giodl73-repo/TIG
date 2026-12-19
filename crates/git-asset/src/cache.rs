@@ -18,7 +18,7 @@ use std::{
     time::Duration,
 };
 
-pub use git_asset_store::existing::Layout;
+pub use git_asset_read_contract::Layout;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Admission {
@@ -450,6 +450,16 @@ impl DownloadBackend for CacheBackend {
 #[cfg(test)]
 mod admission_race_tests {
     use super::*;
+    #[test]
+    fn legacy_layout_imports_share_the_contract_and_wire_names() {
+        let store_layout: git_asset_store::existing::Layout = Layout::GitLfs;
+        let contract_layout: git_asset_read_contract::Layout = store_layout;
+        assert_eq!(
+            serde_json::to_value(&contract_layout).unwrap(),
+            serde_json::json!("git-lfs")
+        );
+    }
+
     fn fixture() -> (tempfile::TempDir, Place) {
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().join("ledger");

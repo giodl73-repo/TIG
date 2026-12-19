@@ -9,7 +9,8 @@ use git_asset_model::{
     resolve::{AssetResolver, Resolved},
     schema::Dialect,
 };
-use git_asset_store::existing::{ByteSource, Profile as ByteProfile, ReadCache};
+use git_asset_read_contract::{ByteSource, Profile as ByteProfile};
+use git_asset_store::existing::ReadCache;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{

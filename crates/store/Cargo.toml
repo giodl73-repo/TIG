@@ -12,6 +12,7 @@ s3 = ["upload-witness", "dep:ureq", "dep:base64"]
 
 [dependencies]
 git-asset-core = { path = "../core" }
+git-asset-read-contract = { path = "../read-contract" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

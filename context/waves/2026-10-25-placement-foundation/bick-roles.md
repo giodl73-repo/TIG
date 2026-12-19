@@ -65,3 +65,19 @@ assets/schema profiles and existing conflicting/missing-input cases.
 For L2, use isolated Git and store fixtures to compare the existing
 public reader and resolver paths plus the pinned consumer build. Keep
 production acceptance and deployment outside this boundary work.
+
+## Existing-byte read contract implementation
+
+Input bc1fa4a82503edb4edb976531265e14940582544. WP-005,
+REQ-006/008/009, SPEC-007, IF-009/012, PKG-002/004. The read contract
+depends on core and defines the existing profile, verified byte-source
+interface, protection records, and layout. The SDK and store consume it.
+Legacy store and cache imports retain type identity and serialized layout
+names. Verified reads, budgets, and handle lifetime remain store-owned.
+
+L0 format and strict schema-profile Clippy passed. L1 passed 13 existing
+store tests and four SDK cache tests. L2 passed five synthetic history CLI
+tests, including existing CAS/LFS layouts and denied/missing reads.
+BICK records the new contract and the SDK no longer re-exports a type from
+the store implementation. Concrete SDK uses still keep both manifest edges
+open. The next slice is concrete reader injection at the native boundary.

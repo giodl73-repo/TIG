@@ -68,3 +68,8 @@ EVID-145: [copy producer lenses](../../specs/ANNEX-RETAINED-COPY.md#evid-145-pro
 These entries index historical producer reviews. Hosted qualification,
 independent review, and human acceptance retain the status recorded in the
 underlying evidence.
+
+The existing-byte read contract review is recorded in the
+[BICK audit](../../context/waves/2026-10-25-placement-foundation/bick-roles.md#existing-byte-read-contract-implementation).
+Producer review covered type identity, wire layout names, dependency direction,
+and verified-read fixture coverage.

@@ -4,6 +4,7 @@
     "git-asset": "implementation",
     "git-asset-core": "kit",
     "git-asset-model": "implementation",
+    "git-asset-read-contract": "contract",
     "git-asset-store": "implementation"
   }
 }

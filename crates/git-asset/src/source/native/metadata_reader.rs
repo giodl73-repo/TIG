@@ -1,6 +1,7 @@
 use git_asset_core::Object;
 use git_asset_model::revisions::{Error, Reader};
-use git_asset_store::existing::{ByteSource, Error as StoreError, Profile, ReadCache};
+use git_asset_read_contract::{ByteSource, Error as StoreError, Profile};
+use git_asset_store::existing::ReadCache;
 use std::io::{Read, Seek};
 
 pub struct CacheMetadataReader {

@@ -3,7 +3,8 @@
 use git_asset::source::{GitId, Limits as GitLimits, Repository, Scope, native::Limits};
 use git_asset_core::{LogicalPath, identity::parse_json};
 use git_asset_model::resolve::AssetResolver;
-use git_asset_store::existing::{ByteSource, Profile as ByteProfile, ReadCache};
+use git_asset_read_contract::{ByteSource, Profile as ByteProfile};
+use git_asset_store::existing::ReadCache;
 use serde::Deserialize;
 use std::{
     env,
