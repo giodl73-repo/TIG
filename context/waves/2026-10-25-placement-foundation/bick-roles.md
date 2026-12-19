@@ -81,3 +81,17 @@ tests, including existing CAS/LFS layouts and denied/missing reads.
 BICK records the new contract and the SDK no longer re-exports a type from
 the store implementation. Concrete SDK uses still keep both manifest edges
 open. The next slice is concrete reader injection at the native boundary.
+
+### Native revision metadata reader
+
+Input 0c48ca3af62a74651d1ce79cc21e4d00f7f4417f. WP-005/010,
+REQ-001/006/008/009/010, SPEC-007/010, IF-008/009/010/012, and
+PKG-002/004/006. The native revision reader now accepts the ByteSource
+contract. Its existing SDK constructor remains available through a
+compatibility adapter. Request budgets, verified reads, and distinctions
+between missing and denied metadata remain in force.
+
+L0 formatting, schema-profile strict Clippy, and the foundation validator
+passed. L1 added two synthetic provider tests. L2 passed five isolated
+history CLI tests. BICK points the concrete store reference to the
+compatibility adapter. The SDK manifest edge remains open.
