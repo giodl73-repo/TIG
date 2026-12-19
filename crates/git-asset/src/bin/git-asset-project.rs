@@ -1,6 +1,7 @@
 //! Explicit project restoration. No auto-install, provider discovery or cleanup.
 #![forbid(unsafe_code)]
 use git_asset_core::Digest;
+use git_asset_store::existing::ReadCache;
 use std::{
     env,
     fs::File,
@@ -115,7 +116,11 @@ fn run() -> Result<bool, String> {
         .take(65537)
         .read_to_end(&mut profile)
         .map_err(|_| "cannot read explicit profile")?;
-    let plan = git_asset::project::prepare(&profile, args[1].to_str().ok_or("invalid manifest")?)?;
+    let plan = git_asset::project::prepare_with_source(
+        &profile,
+        args[1].to_str().ok_or("invalid manifest")?,
+        ReadCache::new,
+    )?;
     let (success, raw) = if inspect_partials {
         let summary = plan.inspect_partials(expected.as_ref().ok_or("plan required")?)?;
         (
@@ -130,9 +135,14 @@ fn run() -> Result<bool, String> {
         )
     } else {
         let report = if let Some(path) = progress {
-            plan.run_logged(expected.as_ref().ok_or("plan required")?, &path)?
+            plan.run_logged_with_source(
+                expected.as_ref().ok_or("plan required")?,
+                &path,
+                ReadCache::new,
+                |_| true,
+            )?
         } else {
-            plan.run(apply, expected.as_ref())?
+            plan.run_observed_with_source(apply, expected.as_ref(), ReadCache::new, |_| true)?
         };
         (
             report.failure.is_none(),

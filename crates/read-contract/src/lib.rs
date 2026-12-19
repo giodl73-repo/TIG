@@ -114,3 +114,9 @@ pub trait ByteSource {
 pub trait ProtectedRead: Read + Seek {
     fn protection(&self) -> Protection;
 }
+
+/// Verified byte source that reports this operation's verification usage.
+pub trait MeteredByteSource: ByteSource {
+    fn requests(&self) -> u32;
+    fn verification_bytes(&self) -> u64;
+}

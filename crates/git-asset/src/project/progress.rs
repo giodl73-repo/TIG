@@ -3,6 +3,9 @@ use super::{EntryResult, Plan, Report, Result};
 use crate::restore;
 use git_asset_core::{Digest, Object, identity::parse_json};
 use git_asset_model::graph::Reference;
+use git_asset_read_contract::{
+    MeteredByteSource, Profile as ByteProfile, ProtectedRead, Result as ByteResult,
+};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::{File, OpenOptions},
@@ -150,20 +153,17 @@ impl Plan {
     }
 
     /// Explicit apply with a fresh caller-owned evidence file. No log is reused.
-    /// Each completed copy is synced before the next begins. A crash between copy
-    /// and log publication can leave an unlogged destination; retry verifies it.
-    pub fn run_logged(&self, expected: &Digest, path: &Path) -> Result<Report> {
-        self.run_logged_observed(expected, path, |_| true)
-    }
-
-    /// Trusted caller callback runs only after the entry evidence is synced.
-    /// Returning false deliberately stops the batch, retaining completed files.
-    pub fn run_logged_observed(
+    /// The observer runs only after entry evidence is synced.
+    pub fn run_logged_with_source<S: MeteredByteSource>(
         &self,
         expected: &Digest,
         path: &Path,
+        open_source: impl FnOnce(ByteProfile) -> ByteResult<S>,
         mut observe: impl FnMut(&EntryResult) -> bool,
-    ) -> Result<Report> {
+    ) -> Result<Report>
+    where
+        S::Reader: ProtectedRead,
+    {
         if expected != &self.identity {
             return Err("expected plan differs".into());
         }
@@ -193,7 +193,7 @@ impl Plan {
         };
         writer.append(&self.progress_header(attempt))?;
         let mut progress_failed = false;
-        let result = self.run_observed(true, Some(expected), |entry| {
+        let result = self.run_observed_with_source(true, Some(expected), open_source, |entry| {
             if writer.entry(entry).is_err() {
                 progress_failed = true;
                 false

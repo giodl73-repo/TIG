@@ -163,6 +163,15 @@ impl Opened {
         }
     }
 }
+impl git_asset_read_contract::MeteredByteSource for ReadCache {
+    fn requests(&self) -> u32 {
+        ReadCache::requests(self)
+    }
+
+    fn verification_bytes(&self) -> u64 {
+        ReadCache::verification_bytes(self)
+    }
+}
 impl ByteSource for ReadCache {
     type Reader = VerifiedRead;
     fn open_verified(&mut self, object: &Object) -> Result<VerifiedRead> {
