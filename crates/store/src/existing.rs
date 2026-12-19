@@ -227,6 +227,11 @@ impl VerifiedRead {
         Ok(consume(&self.path))
     }
 }
+impl git_asset_read_contract::ProtectedRead for VerifiedRead {
+    fn protection(&self) -> Protection {
+        VerifiedRead::protection(self)
+    }
+}
 impl Read for VerifiedRead {
     fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
         self.file.read(b)

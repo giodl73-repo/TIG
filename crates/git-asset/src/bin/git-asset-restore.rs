@@ -91,7 +91,7 @@ fn run() -> Result<(), String> {
     .map_err(|e| e.to_string())?;
     let mut cache = ReadCache::new(p.byte_source).map_err(|e| e.to_string())?;
     let dest = PathBuf::from(&args[if selected { 2 } else { 3 }]);
-    let outcome = git_asset::restore::restore(&mut cache, object, &dest, apply)?;
+    let outcome = git_asset::restore::restore_from(&mut cache, object, &dest, apply)?;
     let action = outcome.action;
     let result = serde_json::json!({"schema":"tig.restore-result.experimental-1", "action":action,
         "source_checkpoint":asset.checkpoint(), "object":object, "payload_verified":true,

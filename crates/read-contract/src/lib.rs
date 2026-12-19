@@ -109,3 +109,8 @@ pub trait ByteSource {
     type Reader: Read + Seek;
     fn open_verified(&mut self, object: &Object) -> Result<Self::Reader>;
 }
+
+/// Verified reader that retains and reports its protection for its lifetime.
+pub trait ProtectedRead: Read + Seek {
+    fn protection(&self) -> Protection;
+}
