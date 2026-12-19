@@ -1,4 +1,4 @@
-//! Exact, bounded references shared by typed asset consumers.
+//! Shared contracts for typed asset references and revision acquisition.
 #![forbid(unsafe_code)]
 
 use git_asset_core::{
@@ -6,6 +6,8 @@ use git_asset_core::{
     identity::{Error, Result},
 };
 use serde::{Deserialize, Serialize};
+
+pub mod revisions;
 
 pub const MAX_RECORD_BYTES: usize = 65_536;
 

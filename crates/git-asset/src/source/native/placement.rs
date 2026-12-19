@@ -1,7 +1,7 @@
 //! Classify checked immutable history into existing claims. No IO or authority.
 use super::lifecycle::Inspection;
 use git_asset_core::{Claim, Digest, Object, Placement, View};
-use git_asset_model::revisions::Coverage;
+use git_asset_model_contract::revisions::Coverage;
 use std::collections::{BTreeMap, BTreeSet};
 pub mod archive;
 pub mod handoff;

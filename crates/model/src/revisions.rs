@@ -4,46 +4,8 @@ use git_asset_core::{Digest, Object, identity};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Error {
-    Schema,
-    Attachment,
-    Pin,
-    Missing,
-    Budget,
-    Identity,
-    Conflict,
-    Cycle,
-    Selection,
-}
-impl std::fmt::Display for Error {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{self:?}")
-    }
-}
-impl std::error::Error for Error {}
+pub use git_asset_model_contract::revisions::{Coverage, Error, Limits, Reader};
 type Result<T> = std::result::Result<T, Error>;
-
-/// Reader must bound acquisition itself; errors carry no provider/parser details.
-pub trait Reader {
-    fn read(&mut self, expected: &Object, maximum: usize) -> Result<Vec<u8>>;
-}
-
-#[derive(Clone, Copy)]
-pub struct Limits {
-    pub documents: usize,
-    pub bytes: usize,
-    pub references: usize,
-}
-impl Default for Limits {
-    fn default() -> Self {
-        Self {
-            documents: 4096,
-            bytes: 64 * 1024 * 1024,
-            references: 65_536,
-        }
-    }
-}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -57,12 +19,6 @@ struct Attachment {
 struct Selection {
     slot: String,
     representation: String,
-}
-#[derive(Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum Coverage {
-    Complete,
-    Partial,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

@@ -30,3 +30,10 @@ P2/P3 follow storage; P4 REEL is consumer-owned; P5 freezes RC before P6 cutover
 Keep builds/temp/evidence outside source, existing dirty/private/other-lane
 worktrees and runtimes untouched. Resume starts no cache, scan, hydration,
 transfer, render or deletion. Owner acceptance remains distinct from checks.
+
+BICK SDK boundary work is tracked in the
+[placement wave audit](waves/2026-10-25-placement-foundation/bick-roles.md).
+Typed references and bounded revision acquisition have contract import paths.
+The next model boundary is the resolved result and its caller-facing interface.
+Use the current SDK and downstream pins as entry evidence and preserve the
+public bound-instance constructor and optional schema profile.

@@ -4,9 +4,9 @@ use super::AssetSnapshot;
 use git_asset_core::Object;
 use git_asset_model::{
     edits::{self, Change, Inputs, Prepared},
-    revisions::{Limits, Reader},
     schema::Dialect,
 };
+use git_asset_model_contract::revisions::{Limits, Reader};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
