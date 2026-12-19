@@ -2,7 +2,7 @@
 use super::{EntryResult, Plan, Report, Result};
 use crate::restore;
 use git_asset_core::{Digest, Object, identity::parse_json};
-use git_asset_model::graph::Reference;
+use git_asset_model_contract::Reference;
 use git_asset_read_contract::{
     MeteredByteSource, Profile as ByteProfile, ProtectedRead, Result as ByteResult,
 };

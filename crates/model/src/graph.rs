@@ -29,25 +29,7 @@ pub enum NodeKind {
     Container,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Reference {
-    pub id: String,
-    pub object: Object,
-}
-
-impl Reference {
-    pub fn validate(&self) -> Result<()> {
-        require(
-            !self.id.is_empty() && self.id.len() <= 256 && !self.id.chars().any(char::is_control),
-            "invalid reference ID",
-        )?;
-        require(
-            self.object.bytes <= MAX_RECORD_BYTES as u64,
-            "reference record byte budget",
-        )
-    }
-}
+pub use git_asset_model_contract::Reference;
 
 /// Caller-admitted meaning, never policy obtained from an instance's own status.
 #[derive(Clone, Debug, Serialize, Deserialize)]

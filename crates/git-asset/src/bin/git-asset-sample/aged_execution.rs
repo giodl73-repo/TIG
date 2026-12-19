@@ -1,6 +1,6 @@
 //! Explicit fixture adapter -> retained age -> existing paged execution.
 use super::*;
-use git_asset_model::graph::Reference;
+use git_asset_model_contract::Reference;
 use git_asset_store::{
     final_retirement::paged::{self as selection, control},
     source_claims::{age, subset},

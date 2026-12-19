@@ -1174,6 +1174,7 @@ dependencies = [
 name = "git-asset-model"
 version = "0.1.0"
 dependencies = [
+ "git-asset-model-contract",
  "jsonschema",
  "serde",
  "serde_json",
@@ -1195,6 +1196,7 @@ dependencies = [
 name = "git-asset"
 version = "0.1.0"
 dependencies = [
+ "git-asset-model-contract",
  "base64 0.22.1",
  "flate2",
  "fs2",
@@ -1213,6 +1215,14 @@ dependencies = [
  "tokio",
  "ureq",
  "git-asset-read-contract",
+]
+
+[[package]]
+name = "git-asset-model-contract"
+version = "0.1.0"
+dependencies = [
+ "git-asset-core",
+ "serde",
 ]
 
 [[package]]
