@@ -1,5 +1,6 @@
 //! Explicit provider locations through the original guarded byte reader.
 use super::*;
+use serde::{Deserialize, Serialize};
 
 /// Private physical suffix issued by an admitted provider, never a logical ID.
 #[derive(Clone, PartialEq, Eq, Serialize)]

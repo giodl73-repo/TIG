@@ -20,6 +20,7 @@ github = ["dep:base64", "dep:ring", "dep:ureq"]
 
 [dependencies]
 git-asset-core = { path = "../core" }
+git-asset-read-contract = { path = "../read-contract" }
 git-asset-store = { path = "../store" }
 git-asset-model = { path = "../model", optional = true }
 serde.workspace = true

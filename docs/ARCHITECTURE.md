@@ -39,11 +39,14 @@ asset-content engine. Low-level byte interfaces remain usable without schemas.
 | Crate | Implemented responsibilities |
 | --- | --- |
 | git-asset-core | Immutable object/tree identity, canonical records, binding views, claims, placement and pure worktree operations |
+| git-asset-read-contract | Existing-layout profiles, protection records, and the verified-byte source interface |
 | git-asset-store | Local publication, guarded existing-byte reads, capacity/operation ledgers, immutable metadata, source claims, replica verification and retention |
 | git-asset-model | Optional native records/resolver port, declared graphs, sparse variants; schema-gated contracts, revisions, deliveries, edits and publication checks |
 | git-asset | Exact commit/index capture, Git identity/pointers, existing-cache LFS download and optional Basic upload, native resolution, project restore, sparse proposals, history and local catalogue |
 
-The basic git-asset build uses git-asset-core and git-asset-store. Its **assets** feature adds
+The basic git-asset build uses git-asset-core, the read contract, and git-asset-store.
+The store also uses the read contract, which depends only on the core kit inside
+this workspace. Its **assets** feature adds
 git-asset-model; **schema** adds assets plus schema validation, catalogue and history
 facilities. git-asset-model/schema adds its JSON Schema-backed contracts. Low-level
 placement and byte access do not depend on typed assets, a renderer or project

@@ -1,6 +1,7 @@
 //! Shared explicit verified copy; no cache initialization or retention authority.
 use git_asset_core::Object;
-use git_asset_store::existing::{ByteSource, Protection, ReadCache};
+use git_asset_read_contract::{ByteSource, Protection};
+use git_asset_store::existing::ReadCache;
 use sha2::{Digest as _, Sha256};
 use std::{
     fs::{self, File, OpenOptions},

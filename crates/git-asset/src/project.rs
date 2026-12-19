@@ -11,7 +11,8 @@ use git_asset_model::{
     graph::Reference,
     resolve::{AssetResolver, Resolved},
 };
-use git_asset_store::existing::{ByteSource, Profile as ByteProfile, Protection, ReadCache};
+use git_asset_read_contract::{ByteSource, Profile as ByteProfile, Protection};
+use git_asset_store::existing::ReadCache;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 use std::{

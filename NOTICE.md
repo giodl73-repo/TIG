@@ -28,8 +28,8 @@ Allocated-file-data measurement/preallocation uses fs2 0.4.3 (MIT OR Apache-2.0)
 also pinned in Cargo.lock. Its filesystem-dependent file-allocation evidence is
 not a measurement of all namespace/database overhead or net device growth.
 
-crates/git-asset adapts the CAS path mapping and disposable hard-link handoff
-behavior from REEL crates/reel-assets/src/lib.rs and src/bin/reel-lfs.rs,
+The read contract and crates/git-asset adapt the CAS path mapping and disposable
+hard-link handoff behavior from REEL crates/reel-assets/src/lib.rs and src/bin/reel-lfs.rs,
 revision e8fb31c6b21d74f111700d72076bb2a9d2d18176 (MIT, copyright 2026
 Gio Della-Libera). The complete MIT terms remain in LICENSE. No private content
 or REEL runtime dependency is included. Git LFS protocol references are linked
