@@ -116,3 +116,23 @@ L0 passed format, strict Clippy, and foundation structure validation.
 L1 passed three restore unit tests, including the protected provider
 fixture. L2 passed eight explicit restore CLI tests and 42 project
 restore tests on isolated fixtures.
+
+### Project restore byte-source composition
+
+Input dbd2656, WP-005, REQ-006/008/009, SPEC-007, IF-009/012, and
+PKG-002/004/008. The project CLI supplies the existing verified reader
+factory for planning, apply, and logged apply. The project consumes the
+read contract and reports provider counters while keeping its exact-plan
+validation, destination preflight, and interruption evidence. Existing SDK
+entry points supply the same factory. Other SDK uses retain the store
+manifest dependency.
+
+Entry is the existing frozen project fixture and accepted read contract.
+Exit requires unchanged restore and progress behavior on isolated
+fixtures, exact source pins, the foundation validator, formatting, and
+strict schema-profile Clippy.
+
+L0 passed format, strict schema-profile Clippy, and foundation validation.
+All 42 L2 project restore and progress fixtures passed. BICK now finds
+the concrete store in the project CLI and compatibility adapter, with
+the overall manifest blockers still present.

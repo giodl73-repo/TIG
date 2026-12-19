@@ -11,8 +11,9 @@ use git_asset_model::{
     graph::Reference,
     resolve::{AssetResolver, Resolved},
 };
-use git_asset_read_contract::{ByteSource, Profile as ByteProfile, Protection};
-use git_asset_store::existing::ReadCache;
+use git_asset_read_contract::{
+    MeteredByteSource, Profile as ByteProfile, ProtectedRead, Protection, Result as ByteResult,
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 use std::{
@@ -22,6 +23,9 @@ use std::{
 };
 
 type Result<T> = std::result::Result<T, String>;
+
+mod compat;
+pub use compat::prepare;
 
 pub mod partials;
 pub mod progress;
@@ -189,7 +193,11 @@ fn select(asset: &Resolved, selector: &Selector) -> Result<Object> {
     .map_err(|_| "requested asset selection unavailable".into())
 }
 
-pub fn prepare(raw_profile: &[u8], manifest_path: &str) -> Result<Plan> {
+pub fn prepare_with_source<S: MeteredByteSource>(
+    raw_profile: &[u8],
+    manifest_path: &str,
+    open_source: impl FnOnce(ByteProfile) -> ByteResult<S>,
+) -> Result<Plan> {
     let start = Instant::now();
     let profile: Profile =
         serde_json::from_value(parse_json(raw_profile).map_err(|_| "invalid profile JSON")?)
@@ -216,7 +224,7 @@ pub fn prepare(raw_profile: &[u8], manifest_path: &str) -> Result<Plan> {
     {
         return Err("consumer evidence labels or count invalid".into());
     }
-    ReadCache::new(profile.byte_source.clone()).map_err(|e| e.to_string())?;
+    open_source(profile.byte_source.clone()).map_err(|e| e.to_string())?;
     let repository = Repository::new(
         profile.git_executable.clone(),
         profile.repository.clone(),
@@ -376,18 +384,18 @@ impl Plan {
         &self.identity
     }
 
-    pub fn run(&self, apply: bool, expected: Option<&Digest>) -> Result<Report> {
-        self.run_observed(apply, expected, |_| true)
-    }
-
     /// An explicit trusted consumer may persist progress or stop between entries.
     /// This callback is not loaded from a manifest and creates no durable journal.
-    pub fn run_observed(
+    pub fn run_observed_with_source<S: MeteredByteSource>(
         &self,
         apply: bool,
         expected: Option<&Digest>,
+        open_source: impl FnOnce(ByteProfile) -> ByteResult<S>,
         mut observe: impl FnMut(&EntryResult) -> bool,
-    ) -> Result<Report> {
+    ) -> Result<Report>
+    where
+        S::Reader: ProtectedRead,
+    {
         if expected.is_some_and(|old| old != &self.identity) {
             return Err("expected plan differs".into());
         }
@@ -409,8 +417,7 @@ impl Plan {
         {
             return Err("source verification budget insufficient for complete operation".into());
         }
-        let mut cache =
-            ReadCache::new(self.profile.byte_source.clone()).map_err(|e| e.to_string())?;
+        let mut cache = open_source(self.profile.byte_source.clone()).map_err(|e| e.to_string())?;
         let mut report = Report {
             schema: "tig.project-restore-result.experimental-4",
             source_commit: self.source_commit.clone(),
@@ -568,8 +575,9 @@ impl Plan {
                     .profile
                     .destination_root
                     .join(item.destination.as_str());
-                let outcome = restore::create_parents(&destination)
-                    .and_then(|()| restore::restore(&mut cache, &item.object, &destination, true));
+                let outcome = restore::create_parents(&destination).and_then(|()| {
+                    restore::restore_from(&mut cache, &item.object, &destination, true)
+                });
                 match outcome {
                     Ok(result) => {
                         report.entries[ordinal].action = result.action;
