@@ -7,10 +7,8 @@ use git_asset_core::{
     Digest, LogicalPath, Object,
     identity::{canonical_json, parse_json},
 };
-use git_asset_model::{
-    graph::Reference,
-    resolve::{AssetResolver, Resolved},
-};
+use git_asset_model::resolve::{AssetResolver, Resolved};
+use git_asset_model_contract::Reference;
 use git_asset_read_contract::{
     MeteredByteSource, Profile as ByteProfile, ProtectedRead, Protection, Result as ByteResult,
 };

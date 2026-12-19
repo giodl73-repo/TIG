@@ -11,7 +11,7 @@ name = "git-asset"
 path = "src/bin/git-asset.rs"
 
 [features]
-assets = ["dep:git-asset-model"]
+assets = ["dep:git-asset-model", "dep:git-asset-model-contract"]
 schema = ["assets", "git-asset-model/schema", "dep:regex", "dep:flate2"]
 annex-read = ["dep:process-wrap", "dep:tokio"]
 annex-publish = ["annex-read", "git-asset-store/upload-witness"]
@@ -23,6 +23,7 @@ git-asset-core = { path = "../core" }
 git-asset-read-contract = { path = "../read-contract" }
 git-asset-store = { path = "../store" }
 git-asset-model = { path = "../model", optional = true }
+git-asset-model-contract = { path = "../model-contract", optional = true }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true

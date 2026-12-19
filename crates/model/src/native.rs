@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 use std::collections::BTreeSet;
 
 const MAX_INTEGER: u64 = 9_007_199_254_740_991;
-pub const MAX_RECORD_BYTES: usize = 65_536;
+pub use git_asset_model_contract::MAX_RECORD_BYTES;
 
 /// Wire pin. An ID is a logical name, never a physical provider path.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

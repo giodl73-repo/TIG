@@ -136,3 +136,22 @@ L0 passed format, strict schema-profile Clippy, and foundation validation.
 All 42 L2 project restore and progress fixtures passed. BICK now finds
 the concrete store in the project CLI and compatibility adapter, with
 the overall manifest blockers still present.
+
+### Exact typed reference contract
+
+Input 91b613a, WP-010, REQ-001/006/010, SPEC-010, IF-008/010, PKG-004/006.
+The optional model contract owns the exact logical reference and its
+existing record-size and ID validation. The original graph path and native
+record limit re-export the same items. The model still binds definitions
+and resolves authored revisions, including the existing Resolved::from_bound
+constructor. Project progress and aged execution import the reference
+directly. Default byte-only targets do not enable the typed model contract.
+
+Entry is the reviewed resolver inventory and the existing graph fixtures.
+Exit requires graph and model parity, isolated project restore tests,
+formatting, the foundation validator, and strict schema Clippy.
+
+The model schema suite and all 42 isolated project restore tests passed.
+Formatting, strict schema-profile Clippy, and foundation validation passed.
+Locked Cargo trees confirmed the contract is active with schema and absent
+from the default byte-only target. The two SDK manifest blockers remain.
