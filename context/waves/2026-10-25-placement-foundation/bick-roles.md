@@ -95,3 +95,24 @@ L0 formatting, schema-profile strict Clippy, and the foundation validator
 passed. L1 added two synthetic provider tests. L2 passed five isolated
 history CLI tests. BICK points the concrete store reference to the
 compatibility adapter. The SDK manifest edge remains open.
+
+### Protected reader for explicit verified restore
+
+Input 96f0f587354822607f49e8555d0981d5bdcddffc. WP-005,
+REQ-006/008/009, SPEC-007, IF-009/012, PKG-002/004.
+Scope is the explicit restore adapter and the existing verified read
+contract. The native cache remains responsible for admitting and
+protecting the read handle. The copy keeps that handle through
+publication and retains the original destination and no-overwrite checks.
+The concrete public SDK function remains available.
+
+Entry is a synthetic verified byte source and an isolated owned
+destination. Exit is a preserved public API plus a fixture that checks
+guard lifetime and denied reads, the existing restore CLI and project
+fixtures, strict schema-profile Clippy, and the foundation validator.
+The SDK manifest still includes the concrete store for other callers.
+
+L0 passed format, strict Clippy, and foundation structure validation.
+L1 passed three restore unit tests, including the protected provider
+fixture. L2 passed eight explicit restore CLI tests and 42 project
+restore tests on isolated fixtures.

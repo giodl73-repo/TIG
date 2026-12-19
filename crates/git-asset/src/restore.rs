@@ -1,13 +1,15 @@
 //! Shared explicit verified copy; no cache initialization or retention authority.
 use git_asset_core::Object;
-use git_asset_read_contract::{ByteSource, Protection};
-use git_asset_store::existing::ReadCache;
+use git_asset_read_contract::{ByteSource, ProtectedRead, Protection};
 use sha2::{Digest as _, Sha256};
 use std::{
     fs::{self, File, OpenOptions},
     io::{Read, Write},
     path::{Path, PathBuf},
 };
+
+mod compat;
+pub use compat::restore;
 
 pub type Result<T> = std::result::Result<T, String>;
 
@@ -152,13 +154,16 @@ pub struct Outcome {
 }
 
 /// Reopens and verifies a source guard for this operation, keeping it through copy.
-pub fn restore(
-    cache: &mut ReadCache,
+pub fn restore_from<S: ByteSource>(
+    provider: &mut S,
     object: &Object,
     dest: &Path,
     apply: bool,
-) -> Result<Outcome> {
-    let mut source = cache.open_verified(object).map_err(|e| e.to_string())?;
+) -> Result<Outcome>
+where
+    S::Reader: ProtectedRead,
+{
+    let mut source = provider.open_verified(object).map_err(|e| e.to_string())?;
     let protection = source.protection();
     let exists = check_destination(dest, object, false)?;
     if apply && !exists {
@@ -197,6 +202,80 @@ pub fn restore(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn protected_provider_holds_its_guard_until_publication() {
+        use git_asset_read_contract::{Error, Result as ByteResult};
+        use std::{
+            cell::Cell,
+            io::{self, Cursor, Seek, SeekFrom},
+        };
+
+        struct Reader<'a> {
+            bytes: Cursor<&'static [u8]>,
+            destination: PathBuf,
+            published_at_drop: &'a Cell<bool>,
+        }
+        impl Read for Reader<'_> {
+            fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+                self.bytes.read(buffer)
+            }
+        }
+        impl Seek for Reader<'_> {
+            fn seek(&mut self, position: SeekFrom) -> io::Result<u64> {
+                self.bytes.seek(position)
+            }
+        }
+        impl ProtectedRead for Reader<'_> {
+            fn protection(&self) -> Protection {
+                Protection::CooperativeFileLock
+            }
+        }
+        impl Drop for Reader<'_> {
+            fn drop(&mut self) {
+                self.published_at_drop.set(
+                    fs::read(&self.destination).as_deref().ok() == Some(*self.bytes.get_ref()),
+                );
+            }
+        }
+
+        struct Provider<'a>(Option<Reader<'a>>);
+        impl<'a> ByteSource for Provider<'a> {
+            type Reader = Reader<'a>;
+
+            fn open_verified(&mut self, object: &Object) -> ByteResult<Self::Reader> {
+                let reader = self.0.as_ref().ok_or(Error::Denied)?;
+                if Object::from_bytes(reader.bytes.get_ref()) != *object {
+                    return Err(Error::Integrity);
+                }
+                self.0.take().ok_or(Error::Denied)
+            }
+        }
+
+        let root = tempfile::tempdir().unwrap();
+        let bytes = b"provider fixture";
+        let dest = root.path().join("restored");
+        let object = Object::from_bytes(bytes);
+        let published_at_drop = Cell::new(false);
+        let mut provider = Provider(Some(Reader {
+            bytes: Cursor::new(bytes),
+            destination: dest.clone(),
+            published_at_drop: &published_at_drop,
+        }));
+        let outcome = restore_from(&mut provider, &object, &dest, true).unwrap();
+        assert!(published_at_drop.get());
+        assert_eq!(outcome.action, "restored");
+        assert_eq!(
+            outcome.source_protection_at_copy,
+            Protection::CooperativeFileLock
+        );
+        assert_eq!(outcome.copied_bytes, object.bytes);
+        assert_eq!(
+            restore_from(&mut provider, &object, &root.path().join("denied"), true).unwrap_err(),
+            "Denied",
+        );
+        assert!(!root.path().join("denied").exists());
+    }
 
     #[test]
     fn exclusive_creation_refusal_preserves_foreign_private_file() {
