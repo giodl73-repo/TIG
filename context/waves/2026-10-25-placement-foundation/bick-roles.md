@@ -15,3 +15,53 @@ reviewed implementation boundary.
 
 The local foundation validator and 117 locked offline core tests
 passed. The audit used the CHARTER checker from its 7c86127f tree.
+
+## Boundary plan at c0c874881caf00023667cc4b4228dd596e6adf51
+
+CHARTER 08a658fb reports both implementation edges as blocking. The
+model edge has 29 possible production matches, including five Cargo
+binary entry points. The store edge has 61, including eight entry
+points. These are source matches. For example, the store count includes
+an out-of-line publication test module and modules reached from bins.
+The counts alone cannot establish library reachability.
+
+The locked, offline Cargo feature graph confirms the default SDK uses
+core and store. Enabling schema adds model. In the SDK, the native
+metadata reader uses model revision interfaces and the store byte reader.
+The cache module publicly re-exports the store layout and uses its
+concrete metadata reader. REEL's consumer uses the model AssetResolver
+port from its existing pinned package. A separate CLI package alone
+would leave the SDK edges in place.
+
+### Sequence and exit criteria
+
+1. Start at the existing-byte read seam under WP-005, REQ-006/008/009,
+   SPEC-007, IF-009/012, and PKG-002/004. Isolate the caller-facing read
+   records and byte-source interface from the concrete cache reader.
+   Preserve both existing Layout imports and the profile encodings. Keep
+   filesystem path resolution, verified handle custody, and SQLite
+   readers at the store boundary. Reuse the existing byte-source seam
+   before adding a second provider interface. An interface package should
+   depend on the core kit. Existing source and store modules should
+   depend on that interface in one direction.
+2. Separate the optional typed resolver contract under WP-010,
+   REQ-001/006/010, SPEC-010, IF-008/010, and PKG-004/006. First inventory
+   exposed types across the SDK and REEL source pins. In particular,
+   Resolved::from_bound accepts a concrete BoundInstance and its
+   reference is also used by the graph model. Preserve that public
+   construction path when designing the interface split. Keep bound
+   record validation and revision interpretation with the typed
+   implementation. Check the standalone byte profile before promoting
+   model to a shared dependency of any default target.
+3. After SDK consumers use contract imports, verify package and feature
+   reachability for the existing CLI entry points. Move composition
+   into binary packages where the graph supports it. Keep adapter and
+   protection changes in the existing storage lanes. Close each BICK
+   edge only when the manifest audit and applicable caller checks pass.
+
+L0 is the foundation validator, format, strict Clippy, and dependency
+direction check. For L1, use locked tests for default and applicable
+assets/schema profiles and existing conflicting/missing-input cases.
+For L2, use isolated Git and store fixtures to compare the existing
+public reader and resolver paths plus the pinned consumer build. Keep
+production acceptance and deployment outside this boundary work.
