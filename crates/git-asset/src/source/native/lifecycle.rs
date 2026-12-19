@@ -4,9 +4,10 @@ use git_asset_core::{Digest, Object};
 use git_asset_model::{
     delivery,
     native::Instance,
-    revisions::{self, Coverage, Limits, Reader},
+    revisions,
     schema::{Dialect, Schema},
 };
+use git_asset_model_contract::revisions::{Coverage, Limits, Reader};
 use serde::Serialize;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

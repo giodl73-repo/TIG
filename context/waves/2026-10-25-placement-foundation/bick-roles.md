@@ -155,3 +155,29 @@ The model schema suite and all 42 isolated project restore tests passed.
 Formatting, strict schema-profile Clippy, and foundation validation passed.
 Locked Cargo trees confirmed the contract is active with schema and absent
 from the default byte-only target. The two SDK manifest blockers remain.
+
+### Revision acquisition contract
+
+Input 0cf5d96fa7385de44935a3871353f65867a1d3ba. WP-010,
+REQ-001/006/010, SPEC-010 and ASSET-REVISION-HISTORY, IF-008/010,
+PKG-004/006. Entry is the existing schema-enabled revision reader and
+injected verified metadata source. Scope is the bounded reader interface,
+its error, limits, coverage, and caller import paths. Model-owned revision
+interpretation and provider-owned reads keep their existing behavior.
+
+Exit requires compatible model imports, unchanged limits and coverage decoding,
+and preservation of the byte-only dependency profile. L0 is format, strict
+schema Clippy, and foundation validation. L1 is model revision coverage.
+L2 is the synthetic metadata provider and history CLI fixtures.
+
+Verification passed format, strict schema-profile Clippy, the model schema
+suite, and the foundation validator. Validation passed both synthetic
+metadata-source cases and six native history CLI cases. Locked dependency
+trees confirmed that the byte-only profile excludes the model contract
+and the schema profile includes it.
+
+Trace and producer review checked the previous revisions imports, identical
+error variants and coverage encoding, and the provider's unchanged
+budget and failure mapping. BICK no longer locates the model dependency
+in the metadata reader or placement modules. Both SDK manifest findings
+remain open. Hosted checks and independent acceptance are separate.

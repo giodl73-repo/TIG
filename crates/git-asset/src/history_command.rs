@@ -6,13 +6,8 @@ use crate::source::{
     proposal::{Identity, Replacement},
 };
 use git_asset_core::{LogicalPath, Object, identity::parse_json};
-use git_asset_model::revisions::Reader;
-use git_asset_model::{
-    edits::Change,
-    native::Pin,
-    revisions::{Coverage, Limits},
-    schema::Dialect,
-};
+use git_asset_model::{edits::Change, native::Pin, schema::Dialect};
+use git_asset_model_contract::revisions::{Coverage, Limits, Reader};
 use git_asset_store::{
     AckLevel, Key, PublicationBackend,
     existing::{Layout, Profile as ByteProfile},

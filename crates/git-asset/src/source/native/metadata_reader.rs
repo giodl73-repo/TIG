@@ -1,5 +1,5 @@
 use git_asset_core::Object;
-use git_asset_model::revisions::{Error, Reader};
+use git_asset_model_contract::revisions::{Error, Reader};
 use git_asset_read_contract::{ByteSource, Error as StoreError};
 use std::io::{Read, Seek};
 
